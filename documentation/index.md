@@ -53,5 +53,6 @@ Pixelboard_code/
 Siehe [todo.md](todo.md). Kurzfassung: Joystick-Mini-Projekt abgeschlossen. **Projekt Pixelboard** (2 Panels, 32×16):
 Aufgabe 1 (Laufschrift über beide Panels), Aufgabe 2 (x/y-Koordinaten, Klasse `Pixelboard`) und Aufgabe 3 (Snake mit
 Joystick, jetzt mit **FreeRTOS**: Taster-Task + Spiel-Task) laufen. `env:motiontest` misst als Vorbereitung für ein
-weiteres Spiel die Joystickwerte. Der Pixel-Kegeln-Prototyp ist als Aufgabe 4 angelegt; Joystickkalibrierung und
-Hardwaretest stehen noch aus. Weitere geplante Erweiterungen: Uhrzeit, Wetter, DHT22 + Google-Tabelle.
+weiteres Spiel die Joystickwerte. Der Pixel-Kegeln-Prototyp (`env:aufgabe4`) baut und ist auf den ESP32 geladen;
+Sichtprüfung am LED-Panel und Gameplaytest stehen noch aus. Weitere geplante Erweiterungen: Uhrzeit, Wetter,
+DHT22 + Google-Tabelle.

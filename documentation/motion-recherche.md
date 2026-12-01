@@ -4,7 +4,7 @@ Zurück zur [Übersicht](index.md).
 
 **Stand:** 2026-12-01
 
-**Ziel:** Spielideen für das vorhandene Pixelboard bewerten und einen ersten, mit dem Joystick umsetzbaren Prototypen festlegen. Die Recherche führte zu einem Code-Prototypen; weder Build noch Spiel und Zusatzsensoren wurden am realen Aufbau getestet.
+**Ziel:** Spielideen für das vorhandene Pixelboard bewerten und einen ersten, mit dem Joystick umsetzbaren Prototypen festlegen. Der Code-Prototyp baut erfolgreich und wurde auf den ESP32 an COM5 geladen; die LED-Anzeige und Spielsteuerung wurden noch nicht visuell geprüft. Zusatzsensoren wurden nicht angeschlossen.
 
 ## 1. Ausgangslage
 
@@ -136,7 +136,7 @@ Vor dem Spiel werden die tatsächlichen Achsenwerte und die Tastermeldung im Ser
 4. Trefferkorridor und Kegelkoordinaten nach dem Bildschirmtest feinjustieren.
 5. Erst nach einem stabilen Joystick-Spiel Beschleunigungssensor anschließen und eine separate Wischsteuerung testen.
 
-Das trennt Softwareprobleme von Verdrahtungs- und Sensorproblemen. Für diese Änderung wurde kein Sensor angeschlossen, kein Spiel auf den ESP32 geladen und kein Hardwaretest als erledigt eingetragen. Build und Hardwaretest T19 sind offen.
+Das trennt Softwareprobleme von Verdrahtungs- und Sensorproblemen. Build und Upload für `env:aufgabe4` waren am 2026-12-01 erfolgreich (RAM 7,5 %, Flash 25,1 %); der serielle Monitor zeigte die Startmeldung des Spiels. Die physische LED-Ausgabe und Joystick-Spielrunde müssen noch am Panel angesehen und bestätigt werden.
 
 ## Quellen
 
