@@ -40,6 +40,8 @@ Pixelboard_code/
 │   │   └── main.cpp     Aufgabe 2: Testprogramm x/y-Koordinaten (Pixelboard, 2 Panels) → env:aufgabe2
 │   ├── aufgabe3/
 │   │   └── main.cpp     Aufgabe 3: Snake-Spiel mit Joystick, 2 FreeRTOS-Tasks (Pixelboard 32x16) → env:aufgabe3
+│   ├── aufgabe4/
+│   │   └── main.cpp     Aufgabe 4: Pixel-Kegeln-Prototyp mit Joystick → env:aufgabe4
 │   └── motiontest/
 │       └── main.cpp     Joystick-Diagnose für Motion-Spielideen → env:motiontest
 └── documentation/       Diese Dokumentation
@@ -51,4 +53,5 @@ Pixelboard_code/
 Siehe [todo.md](todo.md). Kurzfassung: Joystick-Mini-Projekt abgeschlossen. **Projekt Pixelboard** (2 Panels, 32×16):
 Aufgabe 1 (Laufschrift über beide Panels), Aufgabe 2 (x/y-Koordinaten, Klasse `Pixelboard`) und Aufgabe 3 (Snake mit
 Joystick, jetzt mit **FreeRTOS**: Taster-Task + Spiel-Task) laufen. `env:motiontest` misst als Vorbereitung für ein
-weiteres Spiel die Joystickwerte. Als Nächstes: Pixel-Kegeln-Prototyp, Uhrzeit, Wetter, DHT22 + Google-Tabelle.
+weiteres Spiel die Joystickwerte. Der Pixel-Kegeln-Prototyp ist als Aufgabe 4 angelegt; Joystickkalibrierung und
+Hardwaretest stehen noch aus. Weitere geplante Erweiterungen: Uhrzeit, Wetter, DHT22 + Google-Tabelle.

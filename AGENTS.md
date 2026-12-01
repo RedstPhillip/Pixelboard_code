@@ -13,6 +13,7 @@ Entwicklung mit **VS Code + PlatformIO** (Kompilieren: `pio run`). Klassen je al
 **Aufgabe 1** (Laufschrift) in `src/aufgabe1/main.cpp` → `env:aufgabe1`,
 **Aufgabe 2** (x/y-Koordinaten) in `src/aufgabe2/main.cpp` → `env:aufgabe2`,
 **Aufgabe 3** (Snake) in `src/aufgabe3/main.cpp` → `env:aufgabe3`.
+**Aufgabe 4** (Pixel-Kegeln-Prototyp) in `src/aufgabe4/main.cpp` → `env:aufgabe4`.
 
 ## Was in den anderen Markdown-Dateien gespeichert wird
 

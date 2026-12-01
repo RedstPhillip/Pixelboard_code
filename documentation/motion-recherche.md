@@ -4,7 +4,7 @@ Zurück zur [Übersicht](index.md).
 
 **Stand:** 2026-12-01
 
-**Ziel:** Spielideen für das vorhandene Pixelboard bewerten und einen ersten, mit dem Joystick umsetzbaren Prototypen festlegen. Diese Recherche ist ein Konzept; die beschriebenen Spiele und Zusatzsensoren wurden noch nicht am realen Aufbau getestet.
+**Ziel:** Spielideen für das vorhandene Pixelboard bewerten und einen ersten, mit dem Joystick umsetzbaren Prototypen festlegen. Die Recherche führte zu einem Code-Prototypen; weder Build noch Spiel und Zusatzsensoren wurden am realen Aufbau getestet.
 
 ## 1. Ausgangslage
 
@@ -36,6 +36,8 @@ Beim vorhandenen Joystick liegt die Ruhelage laut bisheriger Projektdokumentatio
 ### Empfehlung
 
 Zuerst **Pixel-Kegeln mit dem vorhandenen Joystick** umsetzen. Das ist eine Bewertung für den Umfang dieses Projekts: Damit lässt sich die komplette Spielschleife ohne Einkauf und ohne Änderungen an der Verdrahtung erproben: zielen, Stärke einstellen, werfen, Pins umstoßen, Treffer anzeigen und nächste Runde starten. Danach kann man eine Beschleunigungssteuerung als eigene Erweiterung untersuchen.
+
+Ein erster Software-Prototyp liegt in [`src/aufgabe4/main.cpp`](../src/aufgabe4/main.cpp) und wird mit `env:aufgabe4` ausgewählt. X stellt die Zielzeile ein, Y wählt eine von vier Wurfstärken, ein kurzer Druck wirft. Der Code zeichnet Bahn, Zielmarkierung, Ball, zehn Kegel, Trefferblinken und einen einfachen Gesamtpunktestand. Er ist als Lernprototyp gedacht: Die Trefferregel ist deterministisch und absichtlich einfach, damit sich Steuerung und Anzeige zunächst unabhängig von Zufall untersuchen lassen.
 
 Für eine Schlaganimation sollte der erste Schritt eine reine Bildschirmanimation sein: Der Joystick wählt die Richtung, der Taster löst eine kurze Folge aus Vorbewegung, Trefferblitz und Rückkehr in die Ausgangslage aus. Erst wenn das Spiel damit funktioniert, lohnt ein Beschleunigungssensor, der eine tatsächliche Wisch- oder Schlagbewegung erkennt.
 
@@ -125,17 +127,15 @@ Vor dem Spiel werden die tatsächlichen Achsenwerte und die Tastermeldung im Ser
 | G. Neustart | Runde zurücksetzen | alle Kegel und der Punktestand kehren in einen definierten Startzustand zurück. |
 | H. Optionaler Sensor | LIS3DH zuerst im Ruhezustand, dann kippen/wischen | Ruhelage ist stabil; ein einzelner Wisch löst genau ein Ereignis aus. |
 
-## 8. Sinnvolle Reihenfolge der Umsetzung
+## 8. Sinnvolle Reihenfolge der Erprobung und Weiterarbeit
 
-1. Joystick-Vorabtest durchführen und Ruhe-/Anschlagwerte notieren.
-2. Pixel-Kegel als statisches Bild zeichnen und die Orientierung der 32 × 16 Fläche prüfen.
-3. Zielmarkierung mit der X-Achse bewegen; Totzone und Bewegungsrichtung korrigieren.
-4. Stärke mit der Y-Achse abbilden und auf einen begrenzten Bereich beschränken.
-5. Wurf als nicht blockierende Animation mit `millis()` ergänzen.
-6. Kegelzustände, Trefferregel, Punktestand und Neustart ergänzen.
-7. Erst nach einem stabilen Joystick-Spiel Beschleunigungssensor anschließen und eine separate Wischsteuerung testen.
+1. T18 durchführen und Ruhe-/Anschlagwerte notieren; falls die X- oder Y-Richtung verkehrt ist, Richtung in `joystickAuswerten()` anpassen.
+2. `env:aufgabe4` wählen und T19 durchführen: zuerst Orientierung, Zielmarkierung, Wurf und Neustart prüfen.
+3. Die Abbildung von X auf Zielzeile und Y auf Stärke anhand der real gemessenen Joystickwerte kalibrieren.
+4. Trefferkorridor und Kegelkoordinaten nach dem Bildschirmtest feinjustieren.
+5. Erst nach einem stabilen Joystick-Spiel Beschleunigungssensor anschließen und eine separate Wischsteuerung testen.
 
-Das trennt Softwareprobleme von Verdrahtungs- und Sensorproblemen. Für die Recherche wurde kein Sensor angeschlossen, kein Spiel auf den ESP32 geladen und kein Hardwaretest als erledigt eingetragen.
+Das trennt Softwareprobleme von Verdrahtungs- und Sensorproblemen. Für diese Änderung wurde kein Sensor angeschlossen, kein Spiel auf den ESP32 geladen und kein Hardwaretest als erledigt eingetragen. Build und Hardwaretest T19 sind offen.
 
 ## Quellen
 
