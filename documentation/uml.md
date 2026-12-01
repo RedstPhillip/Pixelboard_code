@@ -106,10 +106,13 @@ classDiagram
     +begin~PIN_OBEN = 25, PIN_UNTEN = 26~() void
     +setHelligkeit(uint8_t helligkeit) void
     +setzePixel(int x, int y, CRGB farbe) void
+    +getBreite() int
+    +getHoehe() int
     +loeschen() void
     +anzeigen() void
   }
   Pixelboard *-- "2" LedPanel : Komposition
+  Zeichenflaeche <|-- Pixelboard : Vererbung
 ```
 
 `begin()` meldet beide Panels an, setzt Strombegrenzung (500 mA) und Helligkeit (20) und löscht die Anzeige.
@@ -277,3 +280,140 @@ Kommunikation erfolgt über zwei FreeRTOS-Queues: `joystickQueue` hat Länge 1 u
 `Snake` und `Pixelboard` werden ausschließlich vom Spiel-Task benutzt, daher ist kein Mutex nötig.
 `setup()` startet beide Tasks; `loop()` beendet den Arduino-Task mit `vTaskDelete(NULL)`.
 FreeRTOS gehört beim ESP32-Arduino-Framework dazu (keine zusätzliche Bibliothek).
+
+## Spielesammlung (Aufgabe 5): `Zeichenflaeche`, `Hochformat`, `PixelSchrift`, `Hauptmenue`, `Tetris`
+
+`Zeichenflaeche` (`src/Zeichenflaeche.h`) ist eine **abstrakte Basisklasse** (nur rein virtuelle Methoden). `Pixelboard`
+(Querformat 32×16) und `Hochformat` (dasselbe Board um 90° gedreht, 16×32) erben davon. `PixelSchrift`, `Hauptmenue`
+und `Tetris` zeichnen nur auf eine `Zeichenflaeche&` und wissen daher nicht, wie das Board gehalten wird (Polymorphie).
+
+```mermaid
+classDiagram
+  class Zeichenflaeche {
+    <<abstract>>
+    +getBreite()* int
+    +getHoehe()* int
+    +setzePixel(int x, int y, CRGB farbe)* void
+  }
+  class Hochformat {
+    +static const int BREITE = 16
+    +static const int HOEHE = 32
+    -Pixelboard& board
+    -bool imUhrzeigersinn
+    +Hochformat(Pixelboard& pixelboard, bool uhrzeigersinn = true)
+    +getBreite() int
+    +getHoehe() int
+    +setzePixel(int x, int y, CRGB farbe) void
+  }
+  class PixelSchrift {
+    +static const int ZEICHEN_BREITE = 3
+    +static const int ZEICHEN_HOEHE = 5
+    +static const int ABSTAND = 1
+    -muster(char zeichen)$ const uint8_t*
+    +zeichneZeichen(Zeichenflaeche& f, int x, int y, char zeichen, CRGB farbe)$ void
+    +textBreite(const char* text)$ int
+    +zeichneText(Zeichenflaeche& f, int x, int y, const char* text, CRGB farbe)$ void
+    +zeichneTextZentriert(Zeichenflaeche& f, int y, const char* text, CRGB farbe)$ void
+    +zeichneZahlRechtsbuendig(Zeichenflaeche& f, int rechtsX, int y, long zahl, CRGB farbe)$ void
+  }
+  class Hauptmenue {
+    +static const int TEXT_Y = 1
+    +static const int VORSCHAU_Y_START = 8
+    +static const int VORSCHAU_Y_ENDE = 13
+    -const char* const* namen
+    -int anzahl
+    -int auswahl
+    +Hauptmenue(const char* const* eintraege, int anzahlEintraege)
+    +naechster() void
+    +vorheriger() void
+    +getAuswahl() int
+    +getName() const char*
+    +zeichnen(Zeichenflaeche& f, CRGB textFarbe) void
+  }
+  class Tetris {
+    +static const int FELD_BREITE = 10
+    +static const int FELD_HOEHE = 20
+    +static const int ANZAHL_STEINE = 7
+    +static const int REIHEN_PRO_LEVEL = 10
+    +static const unsigned long START_FALLZEIT_MS = 800
+    +static const unsigned long FALLZEIT_PRO_LEVEL_MS = 70
+    +static const unsigned long MIN_FALLZEIT_MS = 100
+    +static const unsigned long SCHNELLFALL_MS = 40
+    +static const unsigned long ANIMATION_MS = 350
+    +static const unsigned long NEUSTART_SPERRE_MS = 1000
+    +static const int FELD_X = 1
+    +static const int FELD_Y = 12
+    -static const uint16_t FORMEN[7][4]
+    -static const uint32_t FARBEN[7]
+    -uint8_t feld[20][10]
+    -int steinArt
+    -int drehung
+    -int steinX
+    -int steinY
+    -int naechsterStein
+    -uint8_t beutel[7]
+    -int beutelPosition
+    -Zustand zustand
+    -bool schnellFall
+    -bool volleReihe[20]
+    -unsigned long letzterFall
+    -unsigned long animationStart
+    -unsigned long gameOverZeit
+    -unsigned long punkte
+    -int reihen
+    -int level
+    -zelleBelegt(int art, int dreh, int zeile, int spalte)$ bool
+    -passt(int art, int dreh, int x, int y) bool
+    -ausBeutelZiehen() int
+    -neuerStein() void
+    -steinFestsetzen() void
+    -reihenEntfernen() void
+    -fallzeit() unsigned long
+    -spielBeenden() void
+    +Tetris()
+    +neustart() void
+    +links() void
+    +rechts() void
+    +drehen() void
+    +harterFall() void
+    +setzeSchnellFall(bool aktiv) void
+    +aktualisieren() void
+    +zeichnen(Zeichenflaeche& f) void
+    +istGameOver() bool
+    +kannNeustarten() bool
+    +getPunkte() unsigned long
+    +getReihen() int
+    +getLevel() int
+  }
+  Zeichenflaeche <|-- Pixelboard : Vererbung
+  Zeichenflaeche <|-- Hochformat : Vererbung
+  Hochformat o-- Pixelboard : Aggregation (Referenz)
+  PixelSchrift ..> Zeichenflaeche : zeichnet auf
+  Hauptmenue ..> PixelSchrift : benutzt
+  Hauptmenue ..> Zeichenflaeche : zeichnet auf
+  Tetris ..> PixelSchrift : benutzt
+  Tetris ..> Zeichenflaeche : zeichnet auf
+```
+
+`Tetris::Zustand` ist ein privates `enum` (`FALLEN`, `REIHEN_ANIMATION`, `GAME_OVER`). Steinformen als 4×4-Bitmasken
+(Bit 15 = Zeile 0/Spalte 0), Reihenfolge I, O, T, S, Z, J, L. Steine kommen aus einem gemischten 7er-Beutel.
+
+| Methode `Tetris` | Beschreibung |
+|---|---|
+| `neustart()` | Leeres Feld, Punkte/Reihen 0, Level 1, neuer Beutel, erster Stein. |
+| `links()` / `rechts()` | Ein Feld seitwärts, wenn Platz ist. |
+| `drehen()` | 90° im Uhrzeigersinn, bei Bedarf 1–2 Felder seitlich verschoben („Wall Kick“). |
+| `harterFall()` | Sofort ganz nach unten und festsetzen (2 Punkte/Zeile). |
+| `setzeSchnellFall(aktiv)` | Fallzeit 40 ms solange aktiv (1 Punkt/Zeile). |
+| `aktualisieren()` | Nicht blockierend: Fall im Takt (800 ms, −70 ms/Level, min. 100 ms), festsetzen, Reihen-Animation 350 ms, danach Reihen entfernen (100/300/500/800 × Level). |
+| `zeichnen(f)` | Hochformat 16×32: Reihenzahl (y 0–4), Vorschau (y 6–9), Spielfeld x 1–10 / y 12–31 mit Wänden, Geisterstein, Level-Balken x 13–14. |
+| `istGameOver()` / `kannNeustarten()` | Spielende bzw. Spielende + 1 s Sperre vorbei. |
+
+### FreeRTOS-Tasks in Aufgabe 5 (`src/aufgabe5/main.cpp`)
+
+Gleiches Muster wie Aufgabe 3: `eingabeTask` (Priorität 2, 2048 Byte) liest alle 10 ms den Joystick, schreibt den
+neuesten Achsenwert in `joystickQueue` (Länge 1) und Tasterereignisse (`KURZ_GEDRUECKT`, `LANG_GEDRUECKT`) in
+`tasterQueue`. `spielTask` (Priorität 1, 4096 Byte) ist eine Zustandsmaschine `Modus` (`MENUE`, `SNAKE_SPIEL`,
+`TETRIS_SPIEL`): langer Tastendruck → `MENUE`; sonst steuert er Menü, Snake oder Tetris und zeichnet höchstens alle 30 ms
+(Menü und Snake auf `board`, Tetris auf `hochformat`). Objekte: `Pixelboard board`, `Hochformat hochformat(board, …)`,
+`Joystick joystick(14, 34, 35)`, `Hauptmenue menue`, `Snake snake`, `Tetris tetris`.

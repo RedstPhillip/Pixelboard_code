@@ -11,8 +11,9 @@ Pixelboard_code/         ← diesen Ordner in VS Code öffnen (Datei → Ordner 
 ├── src/aufgabe2/main.cpp  Hauptprogramm Aufgabe 2 (x/y-Koordinaten) – nur in env:aufgabe2
 ├── src/aufgabe3/main.cpp  Hauptprogramm Aufgabe 3 (Snake) – nur in env:aufgabe3
 ├── src/aufgabe4/main.cpp  Hauptprogramm Aufgabe 4 (Pixel-Kegeln) – nur in env:aufgabe4
+├── src/aufgabe5/main.cpp  Hauptprogramm Aufgabe 5 (Spielesammlung mit Hauptmenü: Snake + Tetris) – nur in env:aufgabe5
 ├── src/motiontest/main.cpp Joystick-Diagnoseprogramm – nur in env:motiontest
-├── src/*.h / src/*.cpp    Klassen (Joystick, LedPanel, Pixelboard, Laufschrift, PanelStreifen, Snake), werden von den Umgebungen mitkompiliert
+├── src/*.h / src/*.cpp    Klassen (Joystick, LedPanel, Pixelboard, Hochformat, PixelSchrift, Hauptmenue, Laufschrift, PanelStreifen, Snake, Tetris), werden von den Umgebungen mitkompiliert
 └── .pio/                Build-Ausgabe, wird automatisch erzeugt – nicht bearbeiten
 ```
 
@@ -28,11 +29,12 @@ Pixelboard_code/         ← diesen Ordner in VS Code öffnen (Datei → Ordner 
 | `[env]` | gemeinsamer Teil | Einstellungen und Bibliotheken für alle Aufgaben |
 | `[env:aufgabe1]` / `[env:aufgabe2]` / `[env:aufgabe3]` | `build_src_filter` | Jede Umgebung kompiliert alle Klassen in `src/`, aber nur **ihr** Hauptprogramm (andere Aufgaben-Ordner werden ausgeschlossen – sonst gäbe es zwei `setup()`/`loop()`) |
 | `[env:aufgabe4]` | `build_src_filter` | Kompiliert den Pixel-Kegeln-Prototyp und schließt die anderen Programme aus |
+| `[env:aufgabe5]` | `build_src_filter` | Kompiliert die Spielesammlung (Hauptmenü, Snake, Tetris) und schließt die anderen Programme aus |
 | `[env:motiontest]` | `build_src_filter` | Kompiliert das Joystick-Diagnoseprogramm für Spielideen und schließt die drei Aufgabenprogramme aus |
-| `default_envs` | `aufgabe3` | Umgebung, die ohne Auswahl gebaut/hochgeladen wird |
+| `default_envs` | `aufgabe5` | Umgebung, die ohne Auswahl gebaut/hochgeladen wird |
 
 **Aufgabe auswählen:** In VS Code unten in der blauen Statusleiste auf **`env:…`** klicken und `env:aufgabe1`,
-`env:aufgabe2`, `env:aufgabe3`, `env:aufgabe4` oder `env:motiontest` wählen – ✓ und → beziehen sich dann nur auf dieses Programm. Im Terminal: `pio run -e aufgabe2 -t upload`, `pio run -e aufgabe4 -t upload` oder `pio run -e motiontest -t upload`.
+`env:aufgabe2`, `env:aufgabe3`, `env:aufgabe4`, `env:aufgabe5` oder `env:motiontest` wählen – ✓ und → beziehen sich dann nur auf dieses Programm. Im Terminal: `pio run -e aufgabe2 -t upload`, `pio run -e aufgabe4 -t upload`, `pio run -e aufgabe5 -t upload` oder `pio run -e motiontest -t upload`.
 Achtung: Steht dort „Default“ und `default_envs` fehlt, würden **alle** Umgebungen nacheinander hochgeladen (die letzte gewinnt).
 
 Bibliotheken werden über `lib_deps` in `platformio.ini` eingetragen. PlatformIO lädt sie beim nächsten
@@ -50,7 +52,7 @@ für Aufgabe 3 ist keine zusätzliche Bibliothek in `lib_deps` nötig.
 ## Schritt für Schritt: Programm auf den ESP32 bringen
 
 1. VS Code → *Datei → Ordner öffnen* → Ordner `Pixelboard_code` (der mit `platformio.ini`).
-2. ESP32 per USB anschließen (Port wird automatisch erkannt) und unten die Aufgabe (`env:aufgabe1` bis `env:aufgabe4`) oder für die Joystick-Diagnose `env:motiontest` wählen.
+2. ESP32 per USB anschließen (Port wird automatisch erkannt) und unten die Aufgabe (`env:aufgabe1` bis `env:aufgabe5`) oder für die Joystick-Diagnose `env:motiontest` wählen.
 3. Unten links auf **→ (Upload)** klicken.
 4. Sobald im Terminal `Connecting.....` erscheint: **BOOT-Taste am ESP32 gedrückt halten**, bis
    `Writing at ...` erscheint, dann loslassen. (Ohne das kommt „Wrong boot mode detected“.)

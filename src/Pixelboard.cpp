@@ -26,6 +26,16 @@ void Pixelboard::setzePixel(int x, int y, CRGB farbe) {
   }
 }
 
+// Liefert die Breite der Flaeche (32).
+int Pixelboard::getBreite() {
+  return BREITE;
+}
+
+// Liefert die Hoehe der Flaeche (16).
+int Pixelboard::getHoehe() {
+  return HOEHE;
+}
+
 // Schaltet alle LEDs beider Panels aus (im Speicher). Sichtbar erst nach anzeigen().
 void Pixelboard::loeschen() {
   oben.loeschen();

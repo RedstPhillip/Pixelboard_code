@@ -9,11 +9,12 @@ ESP32-Projekt (C++, Arduino-Framework): Die Klasse `Taster` aus dem Vorjahr wurd
 umgebaut (Taster + 2 Potentiometer).
 **Aktuelles Projekt: Pixelboard** (2 LED-Panels 8x32 + Joystick, siehe [anforderungen.md](documentation/anforderungen.md)).
 Entwicklung mit **VS Code + PlatformIO** (Kompilieren: `pio run`). Klassen je als `.h` + `.cpp` in `src/`
-(`Joystick`, `LedPanel`, `Pixelboard`, `Laufschrift`, `PanelStreifen`, `Snake`). Pro Aufgabe ein eigenes Hauptprogramm mit eigener PlatformIO-Umgebung; zusätzlich gibt es das Joystick-Diagnoseprogramm `src/motiontest/main.cpp` → `env:motiontest`:
+(`Joystick`, `LedPanel`, `Pixelboard`, `Zeichenflaeche`, `Hochformat`, `PixelSchrift`, `Hauptmenue`, `Laufschrift`, `PanelStreifen`, `Snake`, `Tetris`). Pro Aufgabe ein eigenes Hauptprogramm mit eigener PlatformIO-Umgebung; zusätzlich gibt es das Joystick-Diagnoseprogramm `src/motiontest/main.cpp` → `env:motiontest`:
 **Aufgabe 1** (Laufschrift) in `src/aufgabe1/main.cpp` → `env:aufgabe1`,
 **Aufgabe 2** (x/y-Koordinaten) in `src/aufgabe2/main.cpp` → `env:aufgabe2`,
 **Aufgabe 3** (Snake) in `src/aufgabe3/main.cpp` → `env:aufgabe3`.
 **Aufgabe 4** (Pixel-Kegeln-Prototyp) in `src/aufgabe4/main.cpp` → `env:aufgabe4`.
+**Aufgabe 5** (Spielesammlung mit Hauptmenü: Snake + Tetris im Hochformat) in `src/aufgabe5/main.cpp` → `env:aufgabe5` (Standard-Umgebung).
 
 ## Was in den anderen Markdown-Dateien gespeichert wird
 

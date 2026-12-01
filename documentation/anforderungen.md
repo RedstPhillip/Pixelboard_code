@@ -29,7 +29,8 @@ Zurück zur [Übersicht](index.md).
 
 **Status:** Beide Aufgaben für 1 und für **2 Panels** umgesetzt, jede mit eigenem Hauptprogramm:
 Aufgabe 1 in `src/aufgabe1/main.cpp` (Klasse `Laufschrift`), Aufgabe 2 in `src/aufgabe2/main.cpp` (Klasse `Pixelboard`, 32×16).
-Zusätzlich Snake (Aufgabe 3) in `src/aufgabe3/main.cpp` auf dem `Pixelboard`.
+Zusätzlich Snake (Aufgabe 3) in `src/aufgabe3/main.cpp` auf dem `Pixelboard`, Pixel-Kegeln (Aufgabe 4) und die
+Spielesammlung mit Hauptmenü und Tetris (Aufgabe 5) in `src/aufgabe5/main.cpp`.
 
 ## Erstes Mini-Projekt: Joystick-Klasse (abgeschlossen)
 
@@ -68,6 +69,7 @@ Ein Joystick besteht aus:
 | 2026-10-20 | Snake aufgeräumt | Richtungen als `enum Snake::Richtung`, Spielfeld fest = `Pixelboard` 32×16, `neustart()` statt `init()`. Joystick: gewertet wird die stärker ausgelenkte Achse (Totzone 1500–2500), damit eine ignorierte Umkehr nicht die andere Achse blockiert. Tastendrücke während des Spiels werden verworfen (kein ungewollter Neustart) |
 | 2026-10-20 | Snake mit FreeRTOS | Hauptprogramm von Aufgabe 3 in **zwei Tasks** aufgeteilt: `tasterTask` (Priorität 2) liest Taster und Achsen alle 10 ms, `spielTask` (Priorität 1) bewegt und zeichnet. Übergabe nur über `volatile bool neustartAngefordert`; `Snake`/`Pixelboard` nur im Spiel-Task (kein Mutex). `loop()` wird mit `vTaskDelete(NULL)` beendet |
 | 2026-12-01 | Snake-Task-Kommunikation | Joystick-Achsen werden als aktueller Snapshot über eine Queue der Länge 1, Tastendrücke als Ereignisse über eine Queue übergeben. So greifen die Tasks nicht mehr direkt auf gemeinsam veränderte Joystick-Felder oder eine `volatile`-Flagge zu. Bildausgabe wird auf 30 ms begrenzt. |
+| 2026-12-01 | Aufgabe 5: Hauptmenü + Tetris | Neues Programm `src/aufgabe5/main.cpp` → `env:aufgabe5` (jetzt `default_envs`) als **Spielesammlung**: Hauptmenü im Querformat (Stick links/rechts wählt, kurz drücken startet, im Spiel 1 s drücken = zurück), Einträge Snake und Tetris. Bisherige Einzelprogramme bleiben unverändert. **Tetris im Hochformat**: Board um 90° gedreht → Fläche 16×32, Spielfeld 10×20; Drehrichtung per `HOCHFORMAT_IM_UHRZEIGERSINN` (Standard: im Uhrzeigersinn), Joystick per `JOYSTICK_DREHT_SICH_MIT` (Standard: lose in der Hand, dreht sich nicht mit). Steuerung: links/rechts schieben (mit Auto-Repeat), unten schneller, oben sofort fallen, Taster kurz = drehen. Damit Spiele auf Quer- **und** Hochformat zeichnen können: abstrakte Basisklasse `Zeichenflaeche`, von der `Pixelboard` und `Hochformat` erben. Texte/Zahlen mit eigener 3×5-Schrift `PixelSchrift` (LEDText passt nicht zum `Pixelboard`-LED-Speicher). Pixel-Kegeln ist vorerst nicht im Menü (ist noch kein eigenes Klassenmodul) |
 | 2026-10-13 | Upload-Port | `upload_port`/`monitor_port` nicht mehr fest (COM6), sondern automatische Erkennung – der Port ist auf jedem PC anders |
 
 ## Offene Fragen

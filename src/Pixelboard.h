@@ -12,7 +12,8 @@
 //   board.setzePixel(5, 12, CRGB::Red);    // beliebig viele Pixel setzen ...
 //   board.anzeigen();                      // ... und dann auf einmal anzeigen
 //
-// Jedes Panel ist ein LedPanel (Komposition). Implementierung: Pixelboard.cpp
+// Jedes Panel ist ein LedPanel (Komposition). Pixelboard ist eine Zeichenflaeche (Vererbung),
+// fuer das Hochformat siehe Klasse Hochformat. Implementierung: Pixelboard.cpp
 //////////////////////////////////////////////
 
 #pragma once
@@ -20,8 +21,9 @@
 #include <Arduino.h>
 #include <FastLED.h>
 #include "LedPanel.h"
+#include "Zeichenflaeche.h"
 
-class Pixelboard {
+class Pixelboard : public Zeichenflaeche {
   public:
     static const int BREITE = LedPanel::BREITE;      // 32
     static const int HOEHE = 2 * LedPanel::HOEHE;    // 16
@@ -61,7 +63,13 @@ class Pixelboard {
 
     // Setzt die LED an Position (x, y) auf die angegebene Farbe.
     // Ausserhalb der Flaeche: wird ignoriert. Sichtbar erst nach anzeigen().
-    void setzePixel(int x, int y, CRGB farbe);
+    void setzePixel(int x, int y, CRGB farbe) override;
+
+    // Liefert die Breite der Flaeche (32).
+    int getBreite() override;
+
+    // Liefert die Hoehe der Flaeche (16).
+    int getHoehe() override;
 
     // Schaltet alle LEDs beider Panels aus (im Speicher). Sichtbar erst nach anzeigen().
     void loeschen();

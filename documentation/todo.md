@@ -4,6 +4,7 @@ Zurück zur [Übersicht](index.md).
 
 ## Erledigt
 
+- [x] 2026-12-01 – Aufgabe 5: Spielesammlung mit Hauptmenü (`src/aufgabe5/main.cpp`, `env:aufgabe5`, jetzt Standard): Snake + **Tetris im Hochformat**. Neue Klassen `Zeichenflaeche` (Interface, `Pixelboard` erbt davon), `Hochformat`, `PixelSchrift`, `Hauptmenue`, `Tetris`; Build aller 6 Umgebungen ✅, Hardwaretest offen (T21)
 - [x] 2026-12-01 – Motion-Recherche: Spielideen verglichen, Pixel-Kegeln als erster Joystick-Prototyp empfohlen, Hardware-/Testplan dokumentiert
 - [x] 2026-12-01 – Joystick-Diagnoseprogramm `src/motiontest/main.cpp` und PlatformIO-Umgebung `env:motiontest` angelegt; Hardwaretest offen (T18)
 - [x] 2026-12-01 – Pixel-Kegeln-Prototyp `src/aufgabe4/main.cpp` mit Zielsteuerung, Wurfanimation, zwei Würfen je Frame, fünf Frames und Punktestand angelegt; Build und Upload auf COM5 erfolgreich, Sicht-/Gameplaytest offen (T19)
@@ -60,7 +61,9 @@ Zurück zur [Übersicht](index.md).
 - [ ] T20 Snake nach dem Queue-/Kollisionsfix am Panel spielen: alle Richtungen, Schwanzpassage, Game Over und Neustart kontrollieren
 - [ ] Optional nach Joystick-Prototyp: LIS3DH-Beschleunigungssensor für Wisch-/Schlagsteuerung testen
 - [ ] Uhrzeit (Zeitserver), Wetter (Temperatur), DHT22 + Google-Tabelle
-- [ ] Optional: Tetris, zweiter Joystick
+- [ ] T21 Spielesammlung am Panel testen: Menü, Snake, Tetris im Hochformat (Drehrichtung und Joystick-Ausrichtung ggf. per Konstante anpassen)
+- [ ] Optional: Pixel-Kegeln als Klasse umbauen und als dritten Eintrag ins Hauptmenü aufnehmen
+- [ ] Optional: Tetris-Highscore (z. B. im ESP32-Flash mit `Preferences`), zweiter Joystick
 
 ### Sonstiges
 - [ ] DHT22 an GPIO 13 ausprobieren (siehe [hardware.md](hardware.md))
