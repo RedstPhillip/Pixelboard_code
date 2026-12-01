@@ -4,6 +4,9 @@ Zurück zur [Übersicht](index.md).
 
 ## Erledigt
 
+- [x] 2026-12-01 – Motion-Recherche: Spielideen verglichen, Pixel-Kegeln als erster Joystick-Prototyp empfohlen, Hardware-/Testplan dokumentiert
+- [x] 2026-12-01 – Joystick-Diagnoseprogramm `src/motiontest/main.cpp` und PlatformIO-Umgebung `env:motiontest` angelegt; Hardwaretest offen (T18)
+- [x] 2026-12-01 – Repository aufgeräumt: drei alte GitHub-Branches entfernt; veraltete Ordner- und PlatformIO-Angaben in der Doku korrigiert
 - [x] 2026-10-13 – `AGENTS.md` und Ordner `documentation/` mit Grunddateien angelegt
 - [x] 2026-10-13 – `AGENTS.md` als Startdatei erweitert: Beschreibung aller MD-Dateien und Pflicht zur selbständigen Aktualisierung
 - [x] 2026-10-13 – [hardware.md](hardware.md) angelegt: ESP32-Pinbelegung, kritische Pins; Board-/Pin-Frage geklärt
@@ -51,6 +54,8 @@ Zurück zur [Übersicht](index.md).
 ### Pixelboard
 - [ ] Test T16 durchführen (Snake nach dem Aufräumen) und T9b (Aufgabe 1 auf 2 Panels, Drehung korrigiert)
 - [ ] Test T17 durchführen (Snake mit FreeRTOS, zwei Tasks)
+- [ ] Pixel-Kegeln-Prototyp: Joystick kalibrieren, Ziel-/Stärkeanzeige und Wurfanimation umsetzen (siehe [motion-recherche.md](motion-recherche.md), Test T18)
+- [ ] Optional nach Joystick-Prototyp: LIS3DH-Beschleunigungssensor für Wisch-/Schlagsteuerung testen
 - [ ] Uhrzeit (Zeitserver), Wetter (Temperatur), DHT22 + Google-Tabelle
 - [ ] Optional: Tetris, zweiter Joystick
 

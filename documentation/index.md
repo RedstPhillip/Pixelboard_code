@@ -13,11 +13,12 @@ Zentrale Wissensbasis des Projekts (Kontext-Engineering). Die Dateien sind unter
 | [todo.md](todo.md) | TO-DO-Liste / Projektfortschritt |
 | [uml.md](uml.md) | UML-Klassendiagramme der erstellten Klassen |
 | [test-log.md](test-log.md) | Testanweisungen und deren Erledigung |
+| [motion-recherche.md](motion-recherche.md) | Spielideen, Hardwarebedarf und Test-/Umsetzungsplan für Bewegungssteuerung |
 
 ## Projektstruktur
 
 ```
-Taster/
+Pixelboard_code/
 ├── AGENTS.md            Einstiegspunkt für KI-Agenten
 ├── platformio.ini       PlatformIO-Konfiguration (ESP32, siehe platformio.md)
 ├── src/
@@ -37,13 +38,17 @@ Taster/
 │   │   └── main.cpp     Aufgabe 1: Laufschrift mit Sekundenzähler (1 oder 2 Panels, oben 25 / unten 26) → env:aufgabe1
 │   ├── aufgabe2/
 │   │   └── main.cpp     Aufgabe 2: Testprogramm x/y-Koordinaten (Pixelboard, 2 Panels) → env:aufgabe2
-│   └── aufgabe3/
-│       └── main.cpp     Aufgabe 3: Snake-Spiel mit Joystick, 2 FreeRTOS-Tasks (Pixelboard 32x16) → env:aufgabe3
+│   ├── aufgabe3/
+│   │   └── main.cpp     Aufgabe 3: Snake-Spiel mit Joystick, 2 FreeRTOS-Tasks (Pixelboard 32x16) → env:aufgabe3
+│   └── motiontest/
+│       └── main.cpp     Joystick-Diagnose für Motion-Spielideen → env:motiontest
 └── documentation/       Diese Dokumentation
+    └── motion-recherche.md  Recherche für joystick- und bewegungsgesteuerte Spiele
 ```
 
 ## Aktueller Stand
 
 Siehe [todo.md](todo.md). Kurzfassung: Joystick-Mini-Projekt abgeschlossen. **Projekt Pixelboard** (2 Panels, 32×16):
 Aufgabe 1 (Laufschrift über beide Panels), Aufgabe 2 (x/y-Koordinaten, Klasse `Pixelboard`) und Aufgabe 3 (Snake mit
-Joystick, jetzt mit **FreeRTOS**: Taster-Task + Spiel-Task) laufen. Als Nächstes: Uhrzeit, Wetter, DHT22 + Google-Tabelle.
+Joystick, jetzt mit **FreeRTOS**: Taster-Task + Spiel-Task) laufen. `env:motiontest` misst als Vorbereitung für ein
+weiteres Spiel die Joystickwerte. Als Nächstes: Pixel-Kegeln-Prototyp, Uhrzeit, Wetter, DHT22 + Google-Tabelle.

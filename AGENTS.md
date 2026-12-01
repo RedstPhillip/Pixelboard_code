@@ -9,7 +9,7 @@ ESP32-Projekt (C++, Arduino-Framework): Die Klasse `Taster` aus dem Vorjahr wurd
 umgebaut (Taster + 2 Potentiometer).
 **Aktuelles Projekt: Pixelboard** (2 LED-Panels 8x32 + Joystick, siehe [anforderungen.md](documentation/anforderungen.md)).
 Entwicklung mit **VS Code + PlatformIO** (Kompilieren: `pio run`). Klassen je als `.h` + `.cpp` in `src/`
-(`Joystick`, `LedPanel`, `Pixelboard`, `Laufschrift`, `PanelStreifen`, `Snake`). Pro Aufgabe ein eigenes Hauptprogramm mit eigener PlatformIO-Umgebung:
+(`Joystick`, `LedPanel`, `Pixelboard`, `Laufschrift`, `PanelStreifen`, `Snake`). Pro Aufgabe ein eigenes Hauptprogramm mit eigener PlatformIO-Umgebung; zusätzlich gibt es das Joystick-Diagnoseprogramm `src/motiontest/main.cpp` → `env:motiontest`:
 **Aufgabe 1** (Laufschrift) in `src/aufgabe1/main.cpp` → `env:aufgabe1`,
 **Aufgabe 2** (x/y-Koordinaten) in `src/aufgabe2/main.cpp` → `env:aufgabe2`,
 **Aufgabe 3** (Snake) in `src/aufgabe3/main.cpp` → `env:aufgabe3`.
@@ -27,6 +27,7 @@ Entwicklung mit **VS Code + PlatformIO** (Kompilieren: `pio run`). Klassen je al
 | [documentation/todo.md](documentation/todo.md) | TO-DO-Liste: erledigte und offene Aufgaben, dokumentiert den Projektfortschritt |
 | [documentation/uml.md](documentation/uml.md) | UML-Klassendiagramme aller erstellten Klassen (Attribute, Methoden, Beziehungen) |
 | [documentation/test-log.md](documentation/test-log.md) | Log-Datei mit Testanweisungen zu jeder Änderung und deren Erledigung/Ergebnis |
+| [documentation/motion-recherche.md](documentation/motion-recherche.md) | Spielideen, Hardwarevergleich und Umsetzungsplan für joystick- und bewegungsgesteuerte Pixelboard-Spiele |
 
 ## Pflicht: Dokumentation selbständig aktuell halten
 
