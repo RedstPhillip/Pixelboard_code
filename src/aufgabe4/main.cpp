@@ -12,6 +12,7 @@ const uint8_t JOY_Y = 35;
 const unsigned long BILDINTERVALL_MS = 50;
 const unsigned long BLINKINTERVALL_MS = 120;
 const unsigned long TREFFERANZEIGE_MS = 900;
+const int ANZAHL_FRAMES = 5;
 
 struct Kegel {
   int x;
@@ -23,7 +24,8 @@ enum Spielzustand {
   ZIELEN,
   BALL_ROLLT,
   TREFFER_ANZEIGEN,
-  RUNDE_FERTIG
+  RUNDE_FERTIG,
+  SPIEL_FERTIG
 };
 
 Pixelboard board;
@@ -43,6 +45,8 @@ int ballX = 2;
 int wurfEndeX = 28;
 int trefferDieseRunde = 0;
 int punktestand = 0;
+int frameNummer = 1;
+int wurfNummer = 1;
 bool trefferBerechnet = false;
 unsigned long letzterBildaufbau = 0;
 unsigned long letzterBallSchritt = 0;
@@ -57,7 +61,7 @@ void joystickAuswerten() {
   wurfstaerke = constrain(wurfstaerke, 1, 4);
 }
 
-// Setzt alle zehn Kegel fuer eine neue Runde aufrecht.
+// Setzt alle zehn Kegel fuer einen neuen Frame aufrecht.
 void kegelZuruecksetzen() {
   for (int i = 0; i < 10; i++) {
     kegel[i].umgeworfen = false;
@@ -74,7 +78,11 @@ void wurfStarten() {
   letzterBallSchritt = millis();
   zustand = BALL_ROLLT;
 
-  Serial.print("Wurf: Zielzeile ");
+  Serial.print("Frame ");
+  Serial.print(frameNummer);
+  Serial.print(", Wurf ");
+  Serial.print(wurfNummer);
+  Serial.print(": Zielzeile ");
   Serial.print(zielY);
   Serial.print(", Staerke ");
   Serial.println(wurfstaerke);
@@ -100,6 +108,7 @@ void trefferBerechnen() {
   trefferDieseRunde = 0;
 
   for (int i = 0; i < 10; i++) {
+    if (kegel[i].umgeworfen) continue;
     const bool imKorridor = abs(kegel[i].y - zielY) <= trefferRadius;
     const bool inReichweite = kegel[i].x <= wurfEndeX;
     if (imKorridor && inReichweite) {
@@ -115,6 +124,51 @@ void trefferBerechnen() {
   Serial.println(punktestand);
 }
 
+// Zaehlt, wie viele Kegel im aktuellen Frame bereits umgeworfen wurden.
+int umgeworfeneKegelZaehlen() {
+  int anzahl = 0;
+  for (int i = 0; i < 10; i++) {
+    if (kegel[i].umgeworfen) anzahl++;
+  }
+  return anzahl;
+}
+
+// Waehlt den zweiten Wurf, den naechsten Frame oder den Spielabschluss aus.
+void nachErgebnisWeiter() {
+  const int umgeworfeneKegel = umgeworfeneKegelZaehlen();
+
+  if (wurfNummer == 1 && umgeworfeneKegel < 10) {
+    wurfNummer = 2;
+    zustand = ZIELEN;
+    Serial.println("Zweiter Wurf: X/Y einstellen und kurz druecken.");
+    return;
+  }
+
+  frameNummer++;
+  if (frameNummer > ANZAHL_FRAMES) {
+    zustand = SPIEL_FERTIG;
+    Serial.print("Spiel beendet. Gesamtpunktestand: ");
+    Serial.println(punktestand);
+    return;
+  }
+
+  wurfNummer = 1;
+  kegelZuruecksetzen();
+  zustand = ZIELEN;
+  Serial.print("Neuer Frame: ");
+  Serial.println(frameNummer);
+}
+
+// Setzt Frame, Wurf, Punktestand und Kegel fuer ein neues Spiel zurueck.
+void spielNeustarten() {
+  frameNummer = 1;
+  wurfNummer = 1;
+  punktestand = 0;
+  kegelZuruecksetzen();
+  zustand = ZIELEN;
+  Serial.println("Neues Spiel gestartet.");
+}
+
 // Zeichnet Bahn, Zielmarkierung, Staerke, Kegel und Ball auf das Pixelboard.
 void spielZeichnen() {
   board.loeschen();
@@ -126,6 +180,12 @@ void spielZeichnen() {
 
   for (int i = 0; i < wurfstaerke; i++) {
     board.setzePixel(i, 0, CRGB::Orange);
+  }
+  for (int i = 0; i < frameNummer && i < ANZAHL_FRAMES; i++) {
+    board.setzePixel(7 + i, 0, CRGB::Blue);
+  }
+  for (int i = 0; i < wurfNummer; i++) {
+    board.setzePixel(14 + i, 0, CRGB::Purple);
   }
   for (int i = 0; i < punktestand && i < Pixelboard::BREITE; i++) {
     board.setzePixel(i, 15, CRGB::Green);
@@ -144,7 +204,7 @@ void spielZeichnen() {
   for (int i = 0; i < 10; i++) {
     if (!kegel[i].umgeworfen) {
       board.setzePixel(kegel[i].x, kegel[i].y, CRGB::White);
-    } else if (trefferBlinkt || zustand == RUNDE_FERTIG) {
+    } else if (trefferBlinkt || zustand == RUNDE_FERTIG || zustand == SPIEL_FERTIG) {
       board.setzePixel(kegel[i].x, kegel[i].y, CRGB::Red);
     }
   }
@@ -158,7 +218,8 @@ void setup() {
   board.begin();
   joystick.begin();
   kegelZuruecksetzen();
-  Serial.println("Pixel-Kegeln bereit: X zielt, Y waehlt Staerke, Taste wirft.");
+  Serial.println("Pixel-Kegeln: 5 Frames, bis zu 2 Wuerfe je Frame.");
+  Serial.println("X zielt, Y waehlt Staerke, kurz druecken wirft.");
 }
 
 // Liest Eingaben, steuert die Zustandsmaschine und zeichnet ohne blockierende Wartezeit.
@@ -180,8 +241,9 @@ void loop() {
       zustand = RUNDE_FERTIG;
     }
   } else if (zustand == RUNDE_FERTIG && kurzerDruck) {
-    kegelZuruecksetzen();
-    zustand = ZIELEN;
+    nachErgebnisWeiter();
+  } else if (zustand == SPIEL_FERTIG && kurzerDruck) {
+    spielNeustarten();
   }
 
   if (millis() - letzterBildaufbau >= BILDINTERVALL_MS) {

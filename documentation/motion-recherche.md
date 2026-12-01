@@ -37,7 +37,7 @@ Beim vorhandenen Joystick liegt die Ruhelage laut bisheriger Projektdokumentatio
 
 Zuerst **Pixel-Kegeln mit dem vorhandenen Joystick** umsetzen. Das ist eine Bewertung für den Umfang dieses Projekts: Damit lässt sich die komplette Spielschleife ohne Einkauf und ohne Änderungen an der Verdrahtung erproben: zielen, Stärke einstellen, werfen, Pins umstoßen, Treffer anzeigen und nächste Runde starten. Danach kann man eine Beschleunigungssteuerung als eigene Erweiterung untersuchen.
 
-Ein erster Software-Prototyp liegt in [`src/aufgabe4/main.cpp`](../src/aufgabe4/main.cpp) und wird mit `env:aufgabe4` ausgewählt. X stellt die Zielzeile ein, Y wählt eine von vier Wurfstärken, ein kurzer Druck wirft. Der Code zeichnet Bahn, Zielmarkierung, Ball, zehn Kegel, Trefferblinken und einen einfachen Gesamtpunktestand. Er ist als Lernprototyp gedacht: Die Trefferregel ist deterministisch und absichtlich einfach, damit sich Steuerung und Anzeige zunächst unabhängig von Zufall untersuchen lassen.
+Ein erster Software-Prototyp liegt in [`src/aufgabe4/main.cpp`](../src/aufgabe4/main.cpp) und wird mit `env:aufgabe4` ausgewählt. X stellt die Zielzeile ein, Y wählt eine von vier Wurfstärken, ein kurzer Druck wirft. Der Code zeichnet Bahn, Zielmarkierung, Ball, zehn Kegel, Trefferblinken, Frame-/Wurfmarker und einen Gesamtpunktestand. Eine Partie hat fünf Frames und bis zu zwei Würfe pro Frame; umgeworfene Kegel bleiben für den zweiten Wurf liegen. Die Trefferregel ist deterministisch und absichtlich einfach. Der Punktestand zählt getroffene Kegel ohne die offiziellen Strike-/Spare-Boni, damit sich Steuerung und Anzeige zunächst unabhängig von Zufall und komplexer Wertung untersuchen lassen. Die LED-Leiste zeigt bis zu 32 Punkte; die genaue Summe steht im Serial Monitor.
 
 Für eine Schlaganimation sollte der erste Schritt eine reine Bildschirmanimation sein: Der Joystick wählt die Richtung, der Taster löst eine kurze Folge aus Vorbewegung, Trefferblitz und Rückkehr in die Ausgangslage aus. Erst wenn das Spiel damit funktioniert, lohnt ein Beschleunigungssensor, der eine tatsächliche Wisch- oder Schlagbewegung erkennt.
 
@@ -50,7 +50,7 @@ Das Spielfeld wird quer gezeichnet: Der Spieler startet links, die Kegel stehen 
 3. **Werfen:** Ein kurzer Druck auf den Joystick-Taster startet den Wurf.
 4. **Animation:** Der Ball bewegt sich in mehreren zeitgesteuerten Schritten nach rechts. Bei den Kegeln wird anhand der Abweichung vom Ziel bestimmt, wie viele umfallen.
 5. **Ergebnis:** Getroffene Kegel blinken oder kippen in einer kurzen Animation um; anschließend werden Punkte und verbleibende Kegel angezeigt.
-6. **Neue Runde:** Ein weiterer kurzer Tastendruck setzt die Kegel zurück. Ein langer Tastendruck kann später das Spiel komplett neu starten.
+6. **Frame und Neustart:** Nach dem ersten Wurf bleiben umgeworfene Kegel liegen. Ein kurzer Druck startet den zweiten Wurf; nach zwei Würfen oder einem Strike beginnt der nächste Frame. Der Prototyp spielt fünf Frames und zählt nur die getroffenen Kegel, ohne offizielle Bonuswertung. Nach dem letzten Frame startet ein kurzer Druck eine neue Partie.
 
 Eine einfache Trefferregel für den ersten Prototyp: Jeder Kegel hat eine feste Koordinate. Je näher der Zielpunkt an der Mitte der Kegelpyramide liegt und je höher die Stärke ist, desto größer wird der Trefferbereich. Ein Zufallsfaktor kann später ergänzt werden, sollte aber anfangs ausgeschaltet bleiben, damit Fehler reproduzierbar sind.
 
@@ -124,8 +124,9 @@ Vor dem Spiel werden die tatsächlichen Achsenwerte und die Tastermeldung im Ser
 | D. Tastendruck | kurzer Druck startet genau einen Wurf | Prellen oder Halten startet nicht mehrere Würfe. |
 | E. Wurfanimation | Ball bewegt sich über mehrere Frames | Anzeige bleibt flüssig; Eingabelesen blockiert nicht. |
 | F. Trefferlogik | Zielpunkt absichtlich auf Mitte und Rand stellen | Mitte trifft mehr Kegel als ein deutlich verfehlter Wurf; Ergebnis bleibt reproduzierbar. |
-| G. Neustart | Runde zurücksetzen | alle Kegel und der Punktestand kehren in einen definierten Startzustand zurück. |
-| H. Optionaler Sensor | LIS3DH zuerst im Ruhezustand, dann kippen/wischen | Ruhelage ist stabil; ein einzelner Wisch löst genau ein Ereignis aus. |
+| G. Frame-Fortschritt | nach dem ersten Wurf einen zweiten ausführen; danach bis zu fünf Frames spielen | Kegel bleiben für den zweiten Wurf liegen; nach zwei Würfen oder einem Strike startet der nächste Frame; nach fünf Frames endet das Spiel. |
+| H. Neustart | nach Spielende kurz drücken | Frame, Kegel und Punktestand kehren in den Startzustand zurück. |
+| I. Optionaler Sensor | LIS3DH zuerst im Ruhezustand, dann kippen/wischen | Ruhelage ist stabil; ein einzelner Wisch löst genau ein Ereignis aus. |
 
 ## 8. Sinnvolle Reihenfolge der Erprobung und Weiterarbeit
 
