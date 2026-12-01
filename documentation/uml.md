@@ -270,10 +270,10 @@ Aufgabe 3 läuft mit **zwei Tasks** statt im Arduino-`loop()`:
 
 | Task | Priorität | Stack | Aufgabe |
 |---|---|---|---|
-| `tasterTask` | 2 | 2048 Byte | liest alle 10 ms Taster und Achsen (`joystick.check()`) und merkt kurze Tastendrücke in `volatile bool neustartAngefordert` |
-| `spielTask` | 1 | 4096 Byte | wertet die Achsen aus, bewegt die Schlange und zeichnet auf das `Pixelboard`; startet nach Game Over neu, wenn ein Tastendruck vorgemerkt ist |
+| `tasterTask` | 2 | 2048 Byte | liest alle 10 ms Taster und Achsen (`joystick.check()`), schreibt den neuesten Achsensnapshot in `joystickQueue` und kurze Tastendrücke als Ereignisse in `tasterQueue` |
+| `spielTask` | 1 | 4096 Byte | liest Achsensnapshot und Tasterereignisse, bewegt die Schlange und zeichnet auf das `Pixelboard`; startet nach Game Over neu. Die Bildausgabe läuft höchstens alle 30 ms. |
 
-Kommunikation: nur `neustartAngefordert` (gesetzt vom Taster-Task, gelesen und zurückgesetzt vom Spiel-Task).
+Kommunikation erfolgt über zwei FreeRTOS-Queues: `joystickQueue` hat Länge 1 und hält stets den neuesten `JoystickWerte`-Snapshot; `tasterQueue` puffert bis zu vier kurze Tastendrücke. Es gibt keine direkt gemeinsam gelesenen oder geschriebenen Joystickfelder und keine `volatile`-Neustart-Flagge mehr.
 `Snake` und `Pixelboard` werden ausschließlich vom Spiel-Task benutzt, daher ist kein Mutex nötig.
 `setup()` startet beide Tasks; `loop()` beendet den Arduino-Task mit `vTaskDelete(NULL)`.
 FreeRTOS gehört beim ESP32-Arduino-Framework dazu (keine zusätzliche Bibliothek).

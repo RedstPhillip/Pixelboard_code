@@ -38,11 +38,22 @@ bool Snake::istAufSchlange(int x, int y) {
   return false;
 }
 
-// Setzt das Futter auf ein zufaelliges freies Feld (so lange wuerfeln, bis es nicht auf der Schlange liegt).
+// Setzt das Futter gleichverteilt auf ein freies Feld, ohne eine Zufallsschleife mit variabler Laenge.
 void Snake::neuesFutter() {
-  do {
-    futter = { (int)random(BREITE), (int)random(HOEHE) };
-  } while (istAufSchlange(futter.x, futter.y));
+  const int freieFelder = MAX_LAENGE - laenge;
+  if (freieFelder <= 0) return;
+
+  int feldNr = random(freieFelder);
+  for (int y = 0; y < HOEHE; y++) {
+    for (int x = 0; x < BREITE; x++) {
+      if (istAufSchlange(x, y)) continue;
+      if (feldNr == 0) {
+        futter = { x, y };
+        return;
+      }
+      feldNr--;
+    }
+  }
 }
 
 // Merkt sich die naechste Richtung. Direkte Umkehr wird ignoriert, weil die Schlange sonst in sich selbst faehrt.
@@ -68,14 +79,24 @@ void Snake::bewegen() {
     case OBEN:   kopf.y--; break;
   }
 
-  // Kollision mit Wand oder eigenem Koerper
-  if (kopf.x < 0 || kopf.x >= BREITE || kopf.y < 0 || kopf.y >= HOEHE || istAufSchlange(kopf.x, kopf.y)) {
+  const bool frisst = (kopf.x == futter.x && kopf.y == futter.y);
+
+  // Kollision mit der Wand
+  if (kopf.x < 0 || kopf.x >= BREITE || kopf.y < 0 || kopf.y >= HOEHE) {
     gameOver = true;
     return;
   }
 
-  // Beim Fressen waechst die Schlange: das letzte Glied bleibt stehen (wird vor dem Verschieben verdoppelt)
-  bool frisst = (kopf.x == futter.x && kopf.y == futter.y);
+  // Der Schwanz wird beim normalen Zug frei; nur beim Fressen bleibt er fuer die Kollisionspruefung belegt.
+  for (int i = 0; i < laenge; i++) {
+    if (!frisst && i == laenge - 1) continue;
+    if (koerper[i].x == kopf.x && koerper[i].y == kopf.y) {
+      gameOver = true;
+      return;
+    }
+  }
+
+  // Beim Fressen waechst die Schlange: das letzte Glied bleibt stehen (wird vor dem Verschieben verdoppelt).
   if (frisst && laenge < MAX_LAENGE) {
     koerper[laenge] = koerper[laenge - 1];
     laenge++;

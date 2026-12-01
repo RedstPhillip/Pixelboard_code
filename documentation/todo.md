@@ -7,6 +7,7 @@ Zurück zur [Übersicht](index.md).
 - [x] 2026-12-01 – Motion-Recherche: Spielideen verglichen, Pixel-Kegeln als erster Joystick-Prototyp empfohlen, Hardware-/Testplan dokumentiert
 - [x] 2026-12-01 – Joystick-Diagnoseprogramm `src/motiontest/main.cpp` und PlatformIO-Umgebung `env:motiontest` angelegt; Hardwaretest offen (T18)
 - [x] 2026-12-01 – Pixel-Kegeln-Prototyp `src/aufgabe4/main.cpp` mit Zielsteuerung, Wurfanimation, zwei Würfen je Frame, fünf Frames und Punktestand angelegt; Build und Upload auf COM5 erfolgreich, Sicht-/Gameplaytest offen (T19)
+- [x] 2026-12-01 – Snake-Bugs behoben: FreeRTOS-Queues statt geteilter `volatile`-Flagge/Joysticksnapshots, Schwanzfeld-Kollision korrigiert, Futterauswahl begrenzt und Bildrate gedrosselt; Build-/ESP-Test T20
 - [x] 2026-12-01 – Repository aufgeräumt: drei alte GitHub-Branches entfernt; veraltete Ordner- und PlatformIO-Angaben in der Doku korrigiert
 - [x] 2026-10-13 – `AGENTS.md` und Ordner `documentation/` mit Grunddateien angelegt
 - [x] 2026-10-13 – `AGENTS.md` als Startdatei erweitert: Beschreibung aller MD-Dateien und Pflicht zur selbständigen Aktualisierung
@@ -56,6 +57,7 @@ Zurück zur [Übersicht](index.md).
 - [ ] Test T16 durchführen (Snake nach dem Aufräumen) und T9b (Aufgabe 1 auf 2 Panels, Drehung korrigiert)
 - [ ] Test T17 durchführen (Snake mit FreeRTOS, zwei Tasks)
 - [ ] T18 Joystickwerte messen; T19 LEDs und Pixel-Kegeln-Spielablauf am Panel sichtbar prüfen und Steuerung kalibrieren (siehe [motion-recherche.md](motion-recherche.md))
+- [ ] T20 Snake nach dem Queue-/Kollisionsfix am Panel spielen: alle Richtungen, Schwanzpassage, Game Over und Neustart kontrollieren
 - [ ] Optional nach Joystick-Prototyp: LIS3DH-Beschleunigungssensor für Wisch-/Schlagsteuerung testen
 - [ ] Uhrzeit (Zeitserver), Wetter (Temperatur), DHT22 + Google-Tabelle
 - [ ] Optional: Tetris, zweiter Joystick
